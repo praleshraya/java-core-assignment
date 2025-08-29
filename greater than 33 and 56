@@ -1,0 +1,313 @@
+[1mdiff --git a/src/assignment1/Question10.java b/src/assignment1/Question10.java[m
+[1mindex 84e35ca..f5e216f 100644[m
+[1m--- a/src/assignment1/Question10.java[m
+[1m+++ b/src/assignment1/Question10.java[m
+[36m@@ -12,35 +12,48 @@[m [mpublic class Question10 {[m
+ [m
+     public static double findDistance(){[m
+         double accerlartion, initialVelocity, time;[m
+[31m-        System.out.println("Enter accerlation:");[m
+[32m+[m[32m        System.out.println("Enter accerlation, initial_velocity and time:");[m
+         accerlartion = input.nextDouble();[m
+[31m-        System.out.println("Enter initial velocity:");[m
+         initialVelocity = input.nextDouble();[m
+[31m-        System.out.println("Enter time:");[m
+         time = input.nextDouble();[m
+         double distance=0;[m
+         distance = (accerlartion*initialVelocity)+(0.5*(accerlartion*time*time));[m
+         return distance;[m
+     }[m
+ [m
+[31m-    public static double findDistance(){[m
+[31m-        double accerlartion, initialVelocity, time;[m
+[31m-        System.out.println("Enter accerlation:");[m
+[31m-        accerlartion = input.nextDouble();[m
+[31m-        System.out.println("Enter initial velocity:");[m
+[31m-        initialVelocity = input.nextDouble();[m
+[31m-        System.out.println("Enter time:");[m
+[31m-        time = input.nextDouble();[m
+[31m-        double distance=0;[m
+[31m-        distance = (accerlartion*initialVelocity)+(0.5*(accerlartion*time*time));[m
+[31m-        return distance;[m
+[32m+[m[32m    public static double findAreaofTriangle(){[m
+[32m+[m[32m        double semi_perimeter, side_A, side_B,side_C;[m
+[32m+[m[32m        double areaOfTriangle;[m
+[32m+[m[32m        System.out.println("Enter sides: A B and C together for triangle:");[m
+[32m+[m[32m        side_A = input.nextDouble();[m
+[32m+[m[32m        side_B= input.nextDouble();[m
+[32m+[m[32m        side_C = input.nextDouble();[m
+[32m+[m[32m        semi_perimeter = (side_A+side_B+side_C)/2;[m
+[32m+[m[32m        areaOfTriangle = Math.sqrt((semi_perimeter*(semi_perimeter-side_A)*(semi_perimeter-side_B)*(semi_perimeter-side_C)));[m
+[32m+[m[32m        return areaOfTriangle;[m
+     }[m
+ [m
+[31m-    public static void main(String[] args) {[m
+[32m+[m[32m    public static double findRootofQuadraticEquation()[m
+[32m+[m[32m    {[m
+[32m+[m[32m        double b,a,c,x_root1,x_root2,discriminant;[m
+[32m+[m[32m        System.out.println("Enter value of a,b,c for quadratic equation:");[m
+[32m+[m[32m        a =input.nextDouble();[m
+[32m+[m[32m        b=input.nextDouble();[m
+[32m+[m[32m        c=input.nextDouble();[m
+[32m+[m[32m        discriminant = Math.sqrt((Math.pow(b,2)-(4*a*c)));[m
+[32m+[m[32m        x_root1 = (-b + discriminant)/(2*a);[m
+[32m+[m[32m        return x_root1;[m
+ [m
+[32m+[m[32m    }[m
+ [m
+[31m-        System.out.println("Total distance coverd:"+findDistance());[m
+ [m
+[32m+[m[32m    public static void main(String[] args) {[m
+[32m+[m
+[32m+[m[32m//[m
+[32m+[m[32m        System.out.println("Total distance coverd:"+findDistance());[m
+[32m+[m[32m        System.out.println("Area of triangle :"+findAreaofTriangle());[m
+[32m+[m[32m        System.out.println("Roots of exquation:"+findRootofQuadraticEquation());[m
+[32m+[m[32m        input.close();[m
+ [m
+     }[m
+ [m
+[1mdiff --git a/src/assignment1/Question11_Swap_variables.java b/src/assignment1/Question11_Swap_variables.java[m
+[1mindex 7ae5812..8787c4e 100644[m
+[1m--- a/src/assignment1/Question11_Swap_variables.java[m
+[1m+++ b/src/assignment1/Question11_Swap_variables.java[m
+[36m@@ -1,4 +1,35 @@[m
+ package assignment1;[m
+ [m
+[32m+[m[32mimport java.util.Scanner;[m
+[32m+[m
+ public class Question11_Swap_variables {[m
+[32m+[m
+[32m+[m[32m    public static void swapWithTemp(double num1, double num2)[m
+[32m+[m[32m    {[m
+[32m+[m[32m        double c;[m
+[32m+[m[32m        c= num1;[m
+[32m+[m[32m        num1=num2;[m
+[32m+[m[32m        num2=c;[m
+[32m+[m[32m        System.out.println("With Temp variable:- fist number: "+num1+" and second number: "+num2);[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    public static void swapWithoutTemp(double num1, double num2)[m
+[32m+[m[32m    {[m
+[32m+[m[32m        num1 = num1+num2;[m
+[32m+[m[32m        num2= num1-num2;[m
+[32m+[m[32m        num1=num1-num2;[m
+[32m+[m[32m        System.out.println("Without Temp variable:- fist number: "+num1+" and second number: "+num2);[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    public static void main(String[] args)[m
+[32m+[m[32m    {[m
+[32m+[m[32m        double number1, number2;[m
+[32m+[m[32m        Scanner sc = new Scanner(System.in);[m
+[32m+[m[32m        System.out.println("Enter number 1 and number 2 :");[m
+[32m+[m[32m        number1 =sc.nextInt();[m
+[32m+[m[32m        number2 =sc.nextInt();[m
+[32m+[m[32m        swapWithTemp(number1,number2);[m
+[32m+[m[32m        swapWithoutTemp(number1,number2);[m
+[32m+[m[32m        sc.close();[m
+[32m+[m[32m    }[m
+ }[m
+[1mdiff --git a/src/assignment1/Question12ProgramToDisplayNameAge.java b/src/assignment1/Question12ProgramToDisplayNameAge.java[m
+[1mindex c6bb52b..60edc7a 100644[m
+[1m--- a/src/assignment1/Question12ProgramToDisplayNameAge.java[m
+[1m+++ b/src/assignment1/Question12ProgramToDisplayNameAge.java[m
+[36m@@ -1,4 +1,26 @@[m
+ package assignment1;[m
+ [m
+[31m-public class Question12ProgramToDisplayNameAge {[m
+[32m+[m[32mimport java.util.Scanner;[m
+[32m+[m
+[32m+[m[32m//Write a program to accept the age, name, and nationality of the person and display those values[m
+[32m+[m[32m// in good format.[m
+[32m+[m[32mpublic class Question12ProgramToDisplayNameAge[m
+[32m+[m[32m{[m
+[32m+[m[32m       public static void main(String[] args) {[m
+[32m+[m[32m        Scanner input = new Scanner(System.in);[m
+[32m+[m[32m        String name;[m
+[32m+[m[32m        String national;[m
+[32m+[m[32m        int age;[m
+[32m+[m
+[32m+[m[32m        System.out.println("Enter name, Age and National:");[m
+[32m+[m[32m        name = input.nextLine();[m
+[32m+[m[32m        national = input.nextLine();[m
+[32m+[m[32m        age = input.nextInt();[m
+[32m+[m
+[32m+[m[32m        System.out.println("==========================  Your Information ===============================");[m
+[32m+[m[32m           System.out.println("Hello,I am "+name+" I am from "+national+"."+" and I am "+age+" years old.");[m
+[32m+[m[32m           input.close();[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m
+ }[m
+[1mdiff --git a/src/assignment1/Question13_PrintNegativeNumber.java b/src/assignment1/Question13_PrintNegativeNumber.java[m
+[1mindex 4809995..4810ef8 100644[m
+[1m--- a/src/assignment1/Question13_PrintNegativeNumber.java[m
+[1m+++ b/src/assignment1/Question13_PrintNegativeNumber.java[m
+[36m@@ -1,4 +1,16 @@[m
+ package assignment1;[m
+ [m
+[32m+[m[32mimport java.util.Scanner;[m
+[32m+[m
+ public class Question13_PrintNegativeNumber {[m
+[32m+[m[32m    public static void main(String[] args) {[m
+[32m+[m[32m        Scanner input = new Scanner(System.in);[m
+[32m+[m[32m        System.out.println("Enter Number:");[m
+[32m+[m[32m        int num = input.nextInt();[m
+[32m+[m
+[32m+[m[32m        if(num<1) {[m
+[32m+[m[32m            System.out.println("You entered number:"+num);[m
+[32m+[m[32m        }[m
+[32m+[m[32m        input.close();[m
+[32m+[m[32m    }[m
+ }[m
+[1mdiff --git a/src/assignment1/Question14.java b/src/assignment1/Question14.java[m
+[1mindex eccaec8..61b5d6a 100644[m
+[1m--- a/src/assignment1/Question14.java[m
+[1m+++ b/src/assignment1/Question14.java[m
+[36m@@ -1,4 +1,20 @@[m
+ package assignment1;[m
+ [m
+[32m+[m[32mimport java.util.Scanner;[m
+[32m+[m
+ public class Question14 {[m
+[32m+[m[32m// WAP to produce asci code based on values.[m
+[32m+[m[32m    public static void main(String[] args) {[m
+[32m+[m[32m        Scanner input = new Scanner(System.in);[m
+[32m+[m[32m        System.out.println("Enter any value between (0-127): ");[m
+[32m+[m[32m        int ascii_value = input.nextInt();[m
+[32m+[m[32m        if(ascii_value<0 && ascii_value>127)[m
+[32m+[m[32m        {[m
+[32m+[m[32m            System.out.println("Invalid input. Please try again.");[m
+[32m+[m[32m        }[m
+[32m+[m[32m        else {[m
+[32m+[m[32m//            char value = (char) ascii_value;[m
+[32m+[m[32m            System.out.println("ASCII value of "+ascii_value+" is :"+(char)ascii_value);[m
+[32m+[m[32m        }[m
+[32m+[m[32m    }[m
+ }[m
+[1mdiff --git a/src/assignment1/Question14_RelateRelational.java b/src/assignment1/Question14_RelateRelational.java[m
+[1mindex bf3907a..3359d12 100644[m
+[1m--- a/src/assignment1/Question14_RelateRelational.java[m
+[1m+++ b/src/assignment1/Question14_RelateRelational.java[m
+[36m@@ -1,4 +1,25 @@[m
+ package assignment1;[m
+ [m
+[32m+[m[32mimport java.util.Scanner;[m
+[32m+[m
+ public class Question14_RelateRelational {[m
+[32m+[m[32m    public static void main(String[] args) {[m
+[32m+[m[32m        int age;[m
+[32m+[m[32m        Scanner sc = new Scanner(System.in);[m
+[32m+[m[32m        System.out.println("Enter age number:");[m
+[32m+[m[32m        age = sc.nextInt();[m
+[32m+[m[32m        if (age >= 18 && age < 80) {[m
+[32m+[m[32m            System.out.println("You are only eligible to vote.");[m
+[32m+[m[32m        }[m
+[32m+[m[32m        if (age >= 80) {[m
+[32m+[m[32m            System.out.println("You are eligibe to vote and get retirement pension.");[m
+[32m+[m[32m        }[m
+[32m+[m[32m        if (age > 0 && age <= 18) {[m
+[32m+[m[32m            System.out.println("You are still child. Please wait some more years.");[m
+[32m+[m[32m        }[m
+[32m+[m[32m        if (age < 0) {[m
+[32m+[m[32m            System.out.println("Invalid age. Please enter again !");[m
+[32m+[m[32m        }[m
+[32m+[m[32m        sc.close();[m
+[32m+[m[32m    }[m
+ }[m
+[1mdiff --git a/src/assignment1/Question15_EvenOrOdd.java b/src/assignment1/Question15_EvenOrOdd.java[m
+[1mindex 0607ad0..1f9f35f 100644[m
+[1m--- a/src/assignment1/Question15_EvenOrOdd.java[m
+[1m+++ b/src/assignment1/Question15_EvenOrOdd.java[m
+[36m@@ -1,4 +1,21 @@[m
+ package assignment1;[m
+ [m
+[32m+[m[32mimport java.util.Scanner;[m
+[32m+[m
+ public class Question15_EvenOrOdd {[m
+[32m+[m
+[32m+[m[32m    public static void main(String[] args) {[m
+[32m+[m
+[32m+[m
+[32m+[m[32m        Scanner input = new Scanner(System.in);[m
+[32m+[m[32m        System.out.println("Enter number to find if even or odd:");[m
+[32m+[m[32m        int number = input.nextInt();[m
+[32m+[m[32m        if(number%2==0)[m
+[32m+[m[32m        {[m
+[32m+[m[32m            System.out.println("Number "+number+" is even.");[m
+[32m+[m[32m        }[m
+[32m+[m[32m        else {[m
+[32m+[m[32m            System.out.println("Number "+number+" is odd.");[m
+[32m+[m[32m        }[m
+[32m+[m[32m    }[m
+ }[m
+[1mdiff --git a/src/assignment1/Question16_LeapYears.java b/src/assignment1/Question16_LeapYears.java[m
+[1mindex 1903a9c..5b2f462 100644[m
+[1m--- a/src/assignment1/Question16_LeapYears.java[m
+[1m+++ b/src/assignment1/Question16_LeapYears.java[m
+[36m@@ -1,4 +1,27 @@[m
+ package assignment1;[m
+ [m
+[32m+[m[32mimport java.util.Scanner;[m
+[32m+[m
+ public class Question16_LeapYears {[m
+[31m-}[m
+[32m+[m[32m    public static void main(String[] args) {[m
+[32m+[m[32m        int years;[m
+[32m+[m[32m        Scanner input = new Scanner(System.in);[m
+[32m+[m[32m        System.out.println("Enter year:");[m
+[32m+[m[32m        years= input.nextInt();[m
+[32m+[m[32m        if(years%4==0) {[m
+[32m+[m[32m            if (years % 100 == 0) {[m
+[32m+[m[32m                if (years % 400 == 0) {[m
+[32m+[m[32m                    System.out.println(years + " is a leap year.");[m
+[32m+[m[32m                } else {[m
+[32m+[m[32m                    System.out.println(years + " is not a leap year.");[m
+[32m+[m[32m                }[m
+[32m+[m[32m            } else {[m
+[32m+[m[32m                System.out.println(years + " is a leap year.");[m
+[32m+[m[32m            }[m
+[32m+[m[32m        }[m
+[32m+[m[32m        else{[m
+[32m+[m[32m            System.out.println(years+" is not a leap year.");[m
+[32m+[m[32m            }[m
+[32m+[m[32m        }[m
+[32m+[m[32m    }[m
+[41m+[m
+[1mdiff --git a/src/assignment1/Question18_LargestAmongThreeValues.java b/src/assignment1/Question18_LargestAmongThreeValues.java[m
+[1mindex bc916ea..dbfb468 100644[m
+[1m--- a/src/assignment1/Question18_LargestAmongThreeValues.java[m
+[1m+++ b/src/assignment1/Question18_LargestAmongThreeValues.java[m
+[36m@@ -1,4 +1,32 @@[m
+ package assignment1;[m
+ [m
+[32m+[m[32mimport java.util.Scanner;[m
+[32m+[m
+ public class Question18_LargestAmongThreeValues {[m
+[32m+[m[32m    public static void main(String[] args) {[m
+[32m+[m[32m        Scanner input = new Scanner(System.in);[m
+[32m+[m[32m        System.out.println("Enter first number:");[m
+[32m+[m[32m        int first_num = input.nextInt();[m
+[32m+[m[32m        System.out.println("Enter second number:");[m
+[32m+[m[32m        int second_num = input.nextInt();[m
+[32m+[m[32m        System.out.println("Enter third number:");[m
+[32m+[m[32m        int third_num = input.nextInt();[m
+[32m+[m[32m        if(first_num>second_num)[m
+[32m+[m[32m        {[m
+[32m+[m[32m            if(first_num>third_num)[m
+[32m+[m[32m            {[m
+[32m+[m[32m                System.out.println(first_num+" is greater than "+second_num+" and "+third_num);[m
+[32m+[m[32m            }[m
+[32m+[m[32m            else {[m
+[32m+[m[32m                System.out.println(third_num+" is greater than "+first_num+" and "+second_num);[m
+[32m+[m[32m            }[m
+[32m+[m[32m        }[m
+[32m+[m[32m        if(second_num>third_num)[m
+[32m+[m[32m        {[m
+[32m+[m[32m            System.out.println(second_num+" is greater than "+first_num+" and "+third_num);[m
+[32m+[m[32m        }[m
+[32m+[m[32m        else {[m
+[32m+[m[32m            System.out.println(third_num+" is greater than "+first_num+" and "+second_num);[m
+[32m+[m[32m        }[m
+[32m+[m[32m    }[m
+ }[m
